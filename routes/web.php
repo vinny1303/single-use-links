@@ -12,8 +12,10 @@ Route::middleware("auth")->group(function () {
     // links
     Route::resource("/links", LinkController::class)
         ->only(["index", "create", "store", "show"]);
-    Route::resource("/reveal", RevealController::class)
-        ->only(["show"]);
+    
+    // reveal
+    Route::get("/s/{link:token}", [RevealController::class, "show"])->name("reveal.show");
+    Route::post("/s/{link:token}", [RevealController::class, "open"])->name("reveal.open");
 
     // login
     Route::delete("/logout", [SessionsController::class, "destroy"]);
