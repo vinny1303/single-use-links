@@ -7,9 +7,19 @@ Einmalige Links erzeugen: Entwickele eine Funktion, die einmalige Links erzeugt,
 
 2. 
 Link-Verfolgung: Implementiere eine Tracking-Funktion, die erfasst, wenn ein Kunde auf den Link klickt. Nach dem Klick sollte der Text aus der Datenbank gelöscht werden.
+- check if used up
+- protect against two opens at the same time
+-- so set the viewed_at as soon as it is opened
+--- and only show when viewed_at is null
 
 3. 
 Link-Verfallszeit: Stelle sicher, dass der Link nach einer bestimmten Anzahl von Stunden (X Stunden) abläuft. Nach Ablauf dieser Zeit sollte der Link und der zugehörige Text automatisch aus der Datenbank gelöscht werden.
+- set expiry date
+-- add in migration
+-- put input in create page
+-- put exact time when it will be deleted in show page
+-- set up a way to check and eventually delete it what is the smartest way to do that
+- check for expiry date
 
 4. 
 Sicherheitsmaßnahmen: Implementiere Sicherheitsmaßnahmen, um sicherzustellen, dass niemand den Link durch Weiterleitung erneut öffnen kann. Überlege, ob ein Zwei-Wege-Authentifizierungssystem mit Passwort implementiert werden könnte, um die Sicherheit zu erhöhen.

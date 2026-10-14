@@ -16,4 +16,8 @@ class Link extends Model
             $link->token = Str::random(32);
         });
     }
+
+    public function isGone() {
+        return $this->viewed_at !== null;
+    }
 }

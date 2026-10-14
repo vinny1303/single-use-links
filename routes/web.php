@@ -7,7 +7,7 @@ use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\LinkController;
 
 
-// project stuff
+
 Route::middleware("auth")->group(function () {
     // links
     Route::resource("/links", LinkController::class)
