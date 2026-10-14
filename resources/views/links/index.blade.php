@@ -13,6 +13,8 @@
                 <tr>
                     <th class="px-4 py-3 font-medium">Label</th>
                     <th class="px-4 py-3 font-medium">Created</th>
+                    <th class="px-4 py-3 font-medium">Expires at</th>
+                    <th class="px-4 py-3 font-medium">Viewed at</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -20,6 +22,10 @@
                     <tr>
                         <td class="px-4 py-3">{{ $link->label ?? '—' }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $link->created_at->diffForHumans() }}</td>
+                        <td class="px-4 py-3 text-gray-500">{{ $link->expires_at->diffForHumans() }}</td>
+                        @if($link->viewed_at !== null)
+                            <td class="px-4 py-3 text-gray-500">{{ $link->viewed_at->diffForHumans() }}</td>
+                        @endif
                     </tr>
                 @empty
                     <tr>

@@ -8,7 +8,11 @@ use Illuminate\Support\Str;
 class Link extends Model
 {
     protected $guarded = [];
-    protected $fillable = ["content", "label"];
+    protected $casts = [
+        "viewed_at" => "datetime",
+        "expires_at" => "datetime",
+    ]; 
+    protected $fillable = ["content", "label", "expires_at"];
 
     protected static function booted(): void {
 
@@ -18,6 +22,7 @@ class Link extends Model
     }
 
     public function isGone() {
-        return $this->viewed_at !== null;
+        return $this->viewed_at !== null ||
+            $this->expires_at !== null && $this->expires_at->isPast();
     }
 }

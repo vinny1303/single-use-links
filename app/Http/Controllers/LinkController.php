@@ -32,11 +32,15 @@ class LinkController extends Controller
         $validated = $request->validate([
             "label" => ["nullable", "string", "max:255"],
             "content" => ["required", "string"],
+            "expires_in" => ["required", "in:1,24,168"],
         ]);
+        
+        $expires_at = now()->addHours((int)$validated["expires_in"]);
 
         $link = Link::create([
             "label"=> $validated["label"],
             "content"=> $validated["content"],
+            "expires_at" => $expires_at,
         ]);
 
         return redirect()->route("links.show", $link);
