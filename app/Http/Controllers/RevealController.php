@@ -42,6 +42,7 @@ class RevealController extends Controller
             return response()->view('reveal.gone', [], 410);
         }
 
-        return view('reveal.open', compact('content'));
+        return response()->view("reveal.open", compact("content"))
+            ->header("Cache-Control", "no-store");
     }
 }

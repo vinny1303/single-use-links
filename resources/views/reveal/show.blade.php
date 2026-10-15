@@ -21,7 +21,7 @@
                     @enderror
                 @endif
                 <button type="submit"
-                        class="rounded-md bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700">
+                        class="mt-6 rounded-md bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700">
                     Open secret
                 </button>
             </form>
