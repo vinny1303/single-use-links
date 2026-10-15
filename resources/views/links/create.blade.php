@@ -42,6 +42,18 @@
                 @enderror
             </div>
 
+            <div>
+                <label for="password" class="mb-1 block text-sm font-medium text-gray-700">
+                    Password <span class="text-gray-400">(optional, later required to reveal secret)</span>
+                </label>
+                <input type="password" name="password" id="password" value="{{ old('password') }}"
+                       placeholder="*********"
+                       class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                @error('password')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
             <div class="flex items-center justify-between">
                 <a href="{{ route('links.index') }}" class="text-sm text-gray-600 hover:underline">← Back to links</a>
                 <button type="submit"

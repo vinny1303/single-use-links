@@ -11,6 +11,8 @@ class Link extends Model
     protected $casts = [
         "viewed_at" => "datetime",
         "expires_at" => "datetime",
+        "password" => "hashed",
+        "content" => "encrypted",
     ]; 
     protected $fillable = ["content", "label", "expires_at"];
 

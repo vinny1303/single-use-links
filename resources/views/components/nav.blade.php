@@ -4,7 +4,7 @@
 
             <div class="hidden md:flex items-center gap-1 text-sm">
                 <a href="/" class="rounded px-2 py-1 text-gray-600 hover:bg-gray-100 hover:text-gray-900">Home</a>
-                <a href="/links">Links</a>
+                <a href="/links" class="rounded px-2 py-1 text-gray-600 hover:bg-gray-100 hover:text-gray-900">Links</a>
             </div>
 
             <div class="hidden md:flex items-center gap-2 text-sm">

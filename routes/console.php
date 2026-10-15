@@ -10,8 +10,6 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::call(function() {
-    // query db for all expired links
-    $links = Link::where("expires_at", "<=", now())->get();
-    // delete all expired links
-    $links->delete();
+    // query db for all expired links and delete
+    Link::where("expires_at", "<=", now())->delete();
 })->everyFiveMinutes();

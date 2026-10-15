@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Link;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class LinkController extends Controller
 {
@@ -33,6 +34,7 @@ class LinkController extends Controller
             "label" => ["nullable", "string", "max:255"],
             "content" => ["required", "string"],
             "expires_in" => ["required", "in:1,24,168"],
+            "password" => ["nullable", "string", "min:8"],
         ]);
         
         $expires_at = now()->addHours((int)$validated["expires_in"]);
@@ -41,6 +43,7 @@ class LinkController extends Controller
             "label"=> $validated["label"],
             "content"=> $validated["content"],
             "expires_at" => $expires_at,
+            "password" => $validated["password"],
         ]);
 
         return redirect()->route("links.show", $link);
