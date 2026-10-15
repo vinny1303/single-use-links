@@ -11,6 +11,15 @@
 
             <form method="POST" action="{{ route('reveal.open', $link->token) }}" class="mt-6">
                 @csrf
+
+                @if($link->requiresPassword())
+                    <input type="password" name="password" id="password" value="{{ old('password') }}"
+                       placeholder="*********"
+                       class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                    @error('password')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                @endif
                 <button type="submit"
                         class="rounded-md bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700">
                     Open secret

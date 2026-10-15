@@ -15,7 +15,8 @@ Route::middleware("auth")->group(function () {
     
     // reveal
     Route::get("/s/{link:token}", [RevealController::class, "show"])->name("reveal.show");
-    Route::post("/s/{link:token}", [RevealController::class, "open"])->name("reveal.open");
+    Route::post("/s/{link:token}", [RevealController::class, "open"])->name("reveal.open")
+        ->middleware("throttle:5,1");
 
     // login
     Route::delete("/logout", [SessionsController::class, "destroy"]);

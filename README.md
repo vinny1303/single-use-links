@@ -33,10 +33,13 @@ Sicherheitsmaßnahmen: Implementiere Sicherheitsmaßnahmen, um sicherzustellen, 
 --- add casting password to hashed in model Link
 --- look into storing passwords again with hashing and all
 
---> --- add helper function in mode Link of requiresPassword: $this->password !== null
---- in RevealController see if (requiredPassword) show form with input for passwordl
+--- add helper function in mode Link of requiresPassword: $this->password !== null
+--- in RevealController see if (requiresPassword) show form with input for password
 --- send form via post
 --- if password match return secret
 --- else back to show
 
 Bitte beachte, dass alle entwickelten Funktionen den Datenschutzbestimmungen entsprechen und die Sicherheit der Kundendaten gewährleisten müssen. Viel Erfolg bei der Umsetzung dieses Projekts!
+- throttling
+- dont cache secret
+- no referer

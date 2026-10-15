@@ -13,8 +13,9 @@ class Link extends Model
         "expires_at" => "datetime",
         "password" => "hashed",
         "content" => "encrypted",
-    ]; 
-    protected $fillable = ["content", "label", "expires_at"];
+    ];
+    
+    protected $fillable = ["content", "label", "expires_at", "password"];
 
     protected static function booted(): void {
 
@@ -26,5 +27,9 @@ class Link extends Model
     public function isGone() {
         return $this->viewed_at !== null ||
             $this->expires_at !== null && $this->expires_at->isPast();
+    }
+
+    public function requiresPassword() {
+        return $this->password !== null;
     }
 }
