@@ -72,6 +72,8 @@ class LinkController extends Controller
      */
     public function destroy(Link $link)
     {
-        //
+        $link->delete();
+
+        return redirect()->route("links.index");
     }
 }

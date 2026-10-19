@@ -26,6 +26,14 @@
                         <td class="px-4 py-3 text-gray-500">{{ $link->expires_at->diffForHumans() }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $link->viewed_at?->diffForHumans() ?? " - " }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $link->status() }}</td>
+                        <td class="px4 py-3">
+                            <form method="POST" action="/links/{{ $link->id }}">
+                                @csrf
+                                @method("DELETE")
+
+                                <button type="submit" class="btn btn-delete">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>

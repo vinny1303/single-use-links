@@ -11,7 +11,7 @@ use App\Http\Controllers\LinkController;
 Route::middleware("auth")->group(function () {
     // links
     Route::resource("/links", LinkController::class)
-        ->only(["index", "create", "store", "show"]);
+        ->only(["index", "create", "store", "show", "destroy"]);
     
     // reveal
     Route::get("/s/{link:token}", [RevealController::class, "show"])->name("reveal.show");
