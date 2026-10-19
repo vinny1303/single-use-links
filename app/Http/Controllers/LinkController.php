@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreLinkRequest;
 use App\Models\Link;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -28,22 +29,15 @@ class LinkController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreLinkRequest $request)
     {
-        $validated = $request->validate([
-            "label" => ["nullable", "string", "max:255"],
-            "content" => ["required", "string"],
-            "expires_in" => ["required", "in:1,24,168"],
-            "password" => ["nullable", "string", "min:8"],
-        ]);
-        
-        $expires_at = now()->addHours((int)$validated["expires_in"]);
+        $expires_at = now()->addHours((int)$request["expires_in"]);
 
         $link = Link::create([
-            "label"=> $validated["label"],
-            "content"=> $validated["content"],
+            "label"=> $request["label"],
+            "content"=> $request["content"],
             "expires_at" => $expires_at,
-            "password" => $validated["password"],
+            "password" => $request["password"],
         ]);
 
         return redirect()->route("links.show", $link);
