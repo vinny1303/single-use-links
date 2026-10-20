@@ -26,7 +26,7 @@ class StoreLinkRequest extends FormRequest
             "label" => ["nullable", "string", "max:255"],
             "content" => ["required", "string"],
             "expires_in" => ["required", "in:1,24,168"],
-            "password" => ["nullable", "string", "min:"],
+            "password" => ["nullable", "string", "min:8"],
         ];
     }
 }

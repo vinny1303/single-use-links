@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Looks like that was one Request too many :/</h1>
-    <a href="/">Go back Home?</a>
-</body>
-</html>
+<x-error-page code="429" title="Too many attempts" icon="🛑">
+    For security reasons, the number of attempts is limited.
+    Please wait a minute and try again.
+</x-error-page>

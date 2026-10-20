@@ -1,12 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Looks like this page does not exist :/</h1>
-    <a href="/">Go back Home?</a>
-</body>
-</html>
+<x-error-page code="404" title="This link doesn't exist" icon="🔍">
+    Please check that you copied the complete link. Links are case-sensitive.
+</x-error-page>

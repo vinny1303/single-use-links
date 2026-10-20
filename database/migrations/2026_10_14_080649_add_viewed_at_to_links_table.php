@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('links', function (Blueprint $table) {
-             $table->dropColumn('viewed_at');
+            $table->dropColumn('viewed_at');
             $table->text('content')->nullable(false)->change();
         });
     }

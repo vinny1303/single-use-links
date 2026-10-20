@@ -43,3 +43,6 @@ Bitte beachte, dass alle entwickelten Funktionen den Datenschutzbestimmungen ent
 - throttling
 - dont cache secret
 - no referer
+
+- fehlerseiten schöner machen
+- migartions down Änderungen rückgängig machen
